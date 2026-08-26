@@ -9,6 +9,19 @@ Please update your C#/.NET code and projects to the latest LTS version of Micros
 
 CodeBrix.MarkupParse is a fork of the code of the open source AngleSharp library - see below for licensing details.
 
+## Installation
+
+```
+dotnet add package CodeBrix.MarkupParse.MitLicenseForever
+```
+
+Note that the NuGet package ID and the namespace are different - there is no package named plain `CodeBrix.MarkupParse`:
+
+* NuGet package ID: `CodeBrix.MarkupParse.MitLicenseForever`
+* Assembly and root namespace: `CodeBrix.MarkupParse`
+
+The type you start from, `HtmlParser`, lives in `CodeBrix.MarkupParse.Html.Parser`; `Configuration` and `BrowsingContext`, used for loading documents over HTTP, live in the root `CodeBrix.MarkupParse` namespace. The package has no NuGet dependencies and no native libraries, and runs anywhere .NET 10 runs. XML documentation (IntelliSense) ships alongside the assembly.
+
 ## CodeBrix.MarkupParse supports:
 
 * HTML parsing and DOM construction
@@ -22,6 +35,8 @@ CodeBrix.MarkupParse is a fork of the code of the open source AngleSharp library
 * SVG and MathML element support
 * Form handling and validation
 * Many more...
+
+CodeBrix.MarkupParse parses and manipulates HTML; it does not render, style or execute it. There is no layout or box model, no `getComputedStyle`, and `<script>` content is treated as text and never run. It parses CSS *selectors* for querying but does not parse or evaluate CSS *stylesheets* - the sibling `CodeBrix.StyleSheetParse.MitLicenseForever` package covers that. It is also not an XML parser, not a general-purpose HTTP client, and - importantly - **not an HTML sanitizer**: there is no allow-list scrubber, so parsing untrusted markup and re-serializing it is not a security boundary.
 
 ## Sample Code
 
@@ -94,7 +109,12 @@ var cells = document.QuerySelectorAll("tr.vevent td:nth-child(3)");
 var titles = cells.Select(m => m.TextContent);
 ```
 
-Note that additional sample code and usage examples are available in the `CodeBrix.MarkupParse.Tests` project.
+## Documentation
+
+The NuGet package includes `AGENT-README.txt`, a complete API reference and usage guide written for AI coding agents - point your agent at that file when it is writing code against this library.
+
+Additional sample code and usage examples are available in the `CodeBrix.MarkupParse.Tests` project:
+https://github.com/ellisnet/CodeBrix.MarkupParse/tree/main/tests/CodeBrix.MarkupParse.Tests
 
 ## License
 

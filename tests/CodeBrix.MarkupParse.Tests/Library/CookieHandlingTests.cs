@@ -1,16 +1,15 @@
 using CodeBrix.MarkupParse.Common;
-using CodeBrix.MarkupParse.Tests.Mocks;
 using CodeBrix.MarkupParse.Dom;
 using CodeBrix.MarkupParse.Html.Dom;
 using CodeBrix.MarkupParse.Io;
-using Newtonsoft.Json.Linq;
-using Xunit;
+using CodeBrix.MarkupParse.Tests.Mocks;
 using System;
 using System.Globalization;
 using System.Linq;
-using System.Net;
+using System.Text.Json.Nodes;
 using System.Threading;
 using System.Threading.Tasks;
+using Xunit;
 
 namespace CodeBrix.MarkupParse.Tests.Library; //Was previously: namespace AngleSharp.Core.Tests.Library
 
@@ -202,7 +201,7 @@ public class CookieHandlingTests
     [Fact]
     public async Task SettingOneCookiesInOneRequestAppearsInDocument()
     {
-        if (Helper.IsNetworkAvailable() && Helper.IsFramework(".NET 6.0", ".NET 7.0", ".NET 8.0"))
+        if (Helper.IsNetworkAvailable() && Helper.IsFramework(".NET 6.0", ".NET 7.0", ".NET 8.0", ".NET 10.0"))
         {
             var url = "https://httpbingo.org/cookies/set?k1=v1";
             var config = Configuration.Default.WithDefaultCookies().WithDefaultLoader();
@@ -216,7 +215,7 @@ public class CookieHandlingTests
     [Fact]
     public async Task SettingTwoCookiesInOneRequestAppearsInDocument()
     {
-        if (Helper.IsNetworkAvailable() && Helper.IsFramework(".NET 6.0", ".NET 7.0", ".NET 8.0"))
+        if (Helper.IsNetworkAvailable() && Helper.IsFramework(".NET 6.0", ".NET 7.0", ".NET 8.0", ".NET 10.0"))
         {
             var url = "https://httpbingo.org/cookies/set?k2=v2&k1=v1";
             var config = Configuration.Default.WithDefaultCookies().WithDefaultLoader();
@@ -231,7 +230,7 @@ public class CookieHandlingTests
     [Fact]
     public async Task SettingThreeCookiesInOneRequestAppearsInDocument()
     {
-        if (Helper.IsNetworkAvailable() && Helper.IsFramework(".NET 6.0", ".NET 7.0", ".NET 8.0"))
+        if (Helper.IsNetworkAvailable() && Helper.IsFramework(".NET 6.0", ".NET 7.0", ".NET 8.0", ".NET 10.0"))
         {
             var url = "https://httpbingo.org/cookies/set?test=baz&k2=v2&k1=v1&foo=bar";
             var config = Configuration.Default.WithDefaultCookies().WithDefaultLoader();
@@ -246,7 +245,7 @@ public class CookieHandlingTests
     [Fact]
     public async Task SettingThreeCookiesInOneRequestAreTransportedToNextRequest()
     {
-        if (Helper.IsNetworkAvailable() && Helper.IsFramework(".NET 6.0", ".NET 7.0", ".NET 8.0"))
+        if (Helper.IsNetworkAvailable() && Helper.IsFramework(".NET 6.0", ".NET 7.0", ".NET 8.0", ".NET 10.0"))
         {
             var baseUrl = "https://httpbingo.org/cookies";
             var url = baseUrl + "/set?test=baz&k2=v2&k1=v1&foo=bar";
@@ -255,22 +254,26 @@ public class CookieHandlingTests
             await context.OpenAsync(url, TestContext.Current.CancellationToken);
             var document = await context.OpenAsync(baseUrl, TestContext.Current.CancellationToken);
 
-            var expected = JObject.Parse(@"{
+            var expected = JsonNode.Parse(@"{
   ""foo"": ""bar"",
   ""k1"": ""v1"",
   ""k2"": ""v2"",
   ""test"": ""baz""
 }
 ");
+            // httpbingo.org returns the cookies nested under a "cookies" object.
+            var actual = JsonNode.Parse(document.Body.TextContent)?["cookies"];
 
-            Assert.Equal(expected.ToString(), JObject.Parse(document.Body.TextContent).ToString());
+            // Compare the re-serialized form of each so that whitespace and
+            // indentation in the literal above do not affect the result.
+            Assert.Equal(expected.ToJsonString(), actual?.ToJsonString());
         }
     }
 
     [Fact]
     public async Task SettingCookieIsPreservedViaRedirect()
     {
-        if (Helper.IsNetworkAvailable() && Helper.IsFramework(".NET 6.0", ".NET 7.0", ".NET 8.0"))
+        if (Helper.IsNetworkAvailable() && Helper.IsFramework(".NET 6.0", ".NET 7.0", ".NET 8.0", ".NET 10.0"))
         {
             var cookieUrl = "https://httpbingo.org/cookies/set?test=baz";
             var redirectUrl = "https://httpbingo.org/redirect-to?url=https%3A%2F%2Fhttpbingo.org%2Fcookies";
@@ -279,10 +282,14 @@ public class CookieHandlingTests
             await context.OpenAsync(cookieUrl, TestContext.Current.CancellationToken);
             var document = await context.OpenAsync(redirectUrl, TestContext.Current.CancellationToken);
 
-           Assert.Equal(@"{
+            var expected = JsonNode.Parse(@"{
   ""test"": ""baz""
 }
-".Replace(Environment.NewLine, "\n"), document.Body.TextContent);
+");
+            // httpbingo.org returns the cookies nested under a "cookies" object.
+            var actual = JsonNode.Parse(document.Body.TextContent)?["cookies"];
+
+            Assert.Equal(expected.ToJsonString(), actual?.ToJsonString());
         }
     }
 
@@ -423,7 +430,7 @@ public class CookieHandlingTests
     [Fact]
     public void NoOriginShouldNotDeliverAnyCookie_Issue702()
     {
-        if (Helper.IsFramework(".NET 6.0", ".NET 7.0", ".NET 8.0"))
+        if (Helper.IsFramework(".NET 6.0", ".NET 7.0", ".NET 8.0", ".NET 10.0"))
         {
             var mcp = new MemoryCookieProvider();
             var url = new Url("");
