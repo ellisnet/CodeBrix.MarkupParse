@@ -42,9 +42,9 @@ What it supports:
     submission.
   * SVG and MathML elements inside HTML documents.
 
-Provenance: this library is a fork of the open source AngleSharp library,
-version 7.1.0, which is MIT-licensed. The API surface is very similar, but ALL
-namespaces are rooted at "CodeBrix.MarkupParse" instead of "AngleSharp". Do NOT
+Provenance: this library is a fork of the open source AngleSharp library, which
+is MIT-licensed. The API surface is very similar, but ALL namespaces are rooted
+at "CodeBrix.MarkupParse" instead of "AngleSharp". Do NOT
 write `using AngleSharp;` or any other `AngleSharp.*` using directive -- those
 namespaces do not exist in this package - and do not reference both libraries
 from the same project: the type names collide and nothing will convert between

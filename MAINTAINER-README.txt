@@ -24,7 +24,15 @@ AGENT-README files.
 REPOSITORY LAYOUT
 =================
 
-  CodeBrix.MarkupParse.slnx          solution (Solution Items + Tests folders)
+  CodeBrix.MarkupParse.slnx          solution; its Solution Items folder carries
+                                     .gitignore, AGENT-README.txt,
+                                     EXTRAS-README.txt, global.json,
+                                     icon-codebrix-128.png, LICENSE,
+                                     MAINTAINER-README.txt, README-INDEX.txt,
+                                     README.md and THIRD-PARTY-NOTICES.txt, and
+                                     its Tests folder carries the test project
+  global.json                        selects the Microsoft.Testing.Platform
+                                     test runner; pins no SDK version
   AGENT-README.txt                   consumer documentation; SHIPS in the nupkg
   MAINTAINER-README.txt              this file
   EXTRAS-README.txt                  non-package content in this repository
@@ -96,6 +104,23 @@ came across from upstream and rewriting 3,600 assertions would destroy their
 value as a differential check against upstream behaviour. New tests written
 from scratch for this repository may use either style; do not mass-convert the
 ported ones.
+
+global.json at the repository root is load-bearing for testing. It has no
+"sdk" section and pins no SDK version - runner selection is the only thing it
+is there for:
+
+    { "test": { "runner": "Microsoft.Testing.Platform" } }
+
+The test project runs on Microsoft.Testing.Platform (xunit.v3), which no longer
+supports the legacy VSTest bridge on the .NET 10 SDK. Do NOT delete global.json
+- without it "dotnet test" fails outright with "Testing with VSTest target is
+no longer supported by Microsoft.Testing.Platform on .NET 10 SDK and later".
+Because the setting lives in global.json rather than in a csproj, it applies to
+every "dotnet test" run anywhere in the repository, including CI. Keep the file
+committed and keep it in the .slnx Solution Items folder.
+
+There is no code-coverage collector in the test project; coverlet.collector is
+not referenced.
 
 Test data is embedded and copied by the test csproj:
 

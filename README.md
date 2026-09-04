@@ -7,8 +7,6 @@ CodeBrix.MarkupParse supports applications and assemblies that target Microsoft 
 Microsoft .NET version 10.0 is a Long-Term Supported (LTS) version of .NET, and was released on Nov 11, 2025; and will be actively supported by Microsoft until Nov 14, 2028.
 Please update your C#/.NET code and projects to the latest LTS version of Microsoft .NET.
 
-CodeBrix.MarkupParse is a fork of the code of the open source AngleSharp library - see below for licensing details.
-
 ## Installation
 
 ```
@@ -118,7 +116,8 @@ https://github.com/ellisnet/CodeBrix.MarkupParse/tree/main/tests/CodeBrix.Markup
 
 ## License
 
-The project is licensed under the MIT License. see: https://en.wikipedia.org/wiki/MIT_License
+CodeBrix.MarkupParse is licensed under the MIT License - see the
+[LICENSE](https://github.com/ellisnet/CodeBrix.MarkupParse/blob/main/LICENSE) file.
 
-All code originating from AngleSharp was included as allowed by the MIT License permissible open source software license - as of AngleSharp version 7.1.0.
-This project (CodeBrix.MarkupParse) complies with all provisions of the source code license of AngleSharp v7.1.0 (MIT License).
+For licensing and provenance information about the open source code included in
+this package, see [THIRD-PARTY-NOTICES.txt](https://github.com/ellisnet/CodeBrix.MarkupParse/blob/main/THIRD-PARTY-NOTICES.txt).
