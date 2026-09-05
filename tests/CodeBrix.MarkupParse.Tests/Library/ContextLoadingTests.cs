@@ -58,13 +58,13 @@ public class ContextLoadingTests
         Assert.Equal(0, document.Head.ChildElementCount);
     }
 
-    [Fact]
+    [Fact(Skip = "Depends on the retired remote echo server (no_valid_site.azurewebsites.net) - needs a local replacement endpoint")]
     public async Task ContextLoadFromUrl()
     {
         if (Helper.IsNetworkAvailable())
         {
             var title = "PostUrlencodeNormal";
-            var address = "http://anglesharp.azurewebsites.net/PostUrlEncodeNormal";
+            var address = "http://no_valid_site.azurewebsites.net/PostUrlEncodeNormal";
             var config = Configuration.Default.WithDefaultLoader();
             var document = await BrowsingContext.New(config).OpenAsync(address, TestContext.Current.CancellationToken);
             var h1 = document.QuerySelector("h1");
@@ -79,12 +79,12 @@ public class ContextLoadingTests
         }
     }
 
-    [Fact]
+    [Fact(Skip = "Depends on the retired remote echo server (no_valid_site.azurewebsites.net) - needs a local replacement endpoint")]
     public async Task ContextFormSubmission()
     {
         if (Helper.IsNetworkAvailable())
         {
-            var address = "http://anglesharp.azurewebsites.net/PostUrlEncodeNormal";
+            var address = "http://no_valid_site.azurewebsites.net/PostUrlEncodeNormal";
             var config = Configuration.Default.WithDefaultLoader();
             var context = BrowsingContext.New(config);
             var document = await context.OpenAsync(address, TestContext.Current.CancellationToken);
@@ -114,12 +114,12 @@ public class ContextLoadingTests
         }
     }
 
-    [Fact]
+    [Fact(Skip = "Depends on the retired remote echo server (no_valid_site.azurewebsites.net) - needs a local replacement endpoint")]
     public async Task ContextNavigateFromLinkRefererShouldBeOriginalUrl()
     {
         if (Helper.IsNetworkAvailable())
         {
-            var address = "http://anglesharp.azurewebsites.net/";
+            var address = "http://no_valid_site.azurewebsites.net/";
             var config = Configuration.Default.WithDefaultLoader();
             var context = BrowsingContext.New(config);
             var document = await context.OpenAsync(address, TestContext.Current.CancellationToken);
@@ -133,13 +133,13 @@ public class ContextLoadingTests
         }
     }
 
-    [Fact]
+    [Fact(Skip = "Depends on the retired remote echo server (no_valid_site.azurewebsites.net) - needs a local replacement endpoint")]
     public async Task ContextNavigateFromLinkToPage()
     {
         if (Helper.IsNetworkAvailable())
         {
             var title = "PostUrlencodeNormal";
-            var address = "http://anglesharp.azurewebsites.net/";
+            var address = "http://no_valid_site.azurewebsites.net/";
             var config = Configuration.Default.WithDefaultLoader();
             var context = BrowsingContext.New(config);
             var document = await context.OpenAsync(address, TestContext.Current.CancellationToken);
@@ -226,7 +226,7 @@ public class ContextLoadingTests
         }
     }
 
-    [Fact]
+    [Fact(Skip = "Depends on the retired remote echo server (no_valid_site.azurewebsites.net) - needs a local replacement endpoint")]
     public async Task LoadContextFromStreamChunked()
     {
         // Warning: This test might fail under certain conditions, e.g.,
@@ -234,7 +234,7 @@ public class ContextLoadingTests
         // * client is connected to VPN (at least with the VPN client of Windows 10).
         if (Helper.IsNetworkAvailable())
         {
-            var address = "http://anglesharp.azurewebsites.net/Chunked";
+            var address = "http://no_valid_site.azurewebsites.net/Chunked";
             var config = Configuration.Default.WithDefaultLoader();
             var context = BrowsingContext.New(config);
             var events = new EventReceiver<HtmlParseEvent>(handler => context.GetService<IHtmlParser>().Parsing += handler);
@@ -258,7 +258,7 @@ public class ContextLoadingTests
         Assert.True(windowIsNotNull);
     }
 
-    [Fact]
+    [Fact(Skip = "Depends on the retired remote echo server (no_valid_site.azurewebsites.net) - needs a local replacement endpoint")]
     public async Task LoadTestPageWithAllSubresources()
     {
         if (Helper.IsNetworkAvailable())
@@ -268,7 +268,7 @@ public class ContextLoadingTests
             //However: The connection to taobao is usually very bad and the
             //page takes ~10-30s (or longer!) to load. Replaced with another
             //solution taken directly from the CodeBrix.MarkupParse infrastructure.
-            var address = "http://anglesharp.azurewebsites.net/Page";
+            var address = "http://no_valid_site.azurewebsites.net/Page";
             var config = Configuration.Default.WithDefaultLoader(new LoaderOptions { IsResourceLoadingEnabled = true });
             var context = BrowsingContext.New(config);
             var document = await context.OpenAsync(address, TestContext.Current.CancellationToken);
