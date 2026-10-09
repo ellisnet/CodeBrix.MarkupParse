@@ -371,8 +371,10 @@ QUERYING THE DOM
 
 `IDocument` and `IElement` both implement `IParentNode`, which declares
 `QuerySelector(string)` and `QuerySelectorAll(string)` directly. The typed
-generic forms, the `INodeList` forms and the pre-compiled `ISelector` forms
-come from `QueryExtensions` in `CodeBrix.MarkupParse.Dom`, which also supplies
+generic forms (`QuerySelector<T>`/`QuerySelectorAll<T>` on an `IParentNode`)
+come from `ParentNodeExtensions`, and the `INodeList` forms and the
+pre-compiled `ISelector` forms from `QueryExtensions`, both in
+`CodeBrix.MarkupParse.Dom`; `QueryExtensions` also supplies
 `GetElementsByClassName`, `GetElementsByTagName` (with an optional
 namespaceUri) and a scope-node parameter:
 
@@ -448,8 +450,9 @@ helper methods over any `IEnumerable<T>` of nodes:
     public static IEnumerable<IElement> Previous(
         this IEnumerable<IElement> elements, string selectorText = null)
 
-Each of `Filter`/`Not`/`Children`/`Siblings`/`Parent`/`Next`/`Previous` also has
-an overload taking a pre-parsed `ISelector` instead of selector text, plus
+Each of `Not`/`Children`/`Siblings`/`Parent`/`Next`/`Previous` also has an
+overload taking a pre-parsed `ISelector` instead of selector text (`Filter`
+takes selector text only), plus
 `Is<T>(ISelector)`. In use:
 
     var elements = document.QuerySelectorAll("li");
@@ -717,8 +720,9 @@ The most-used typed members:
                              the template itself will not find them)
 
 Aside from the IHtml* set there are typed SVG interfaces in
-`CodeBrix.MarkupParse.Svg.Dom` and MathML interfaces in
-`CodeBrix.MarkupParse.Mathml.Dom`, reached the same way.
+`CodeBrix.MarkupParse.Svg.Dom`, reached the same way. MathML elements surface
+only as the public `MathElement` class (namespace
+`CodeBrix.MarkupParse.Mathml.Dom`), with no typed interfaces.
 
 
 FORMS
@@ -1134,6 +1138,8 @@ Always include the correct `using` directive to reach these.
 
 --- ParentNodeExtensions (namespace: CodeBrix.MarkupParse.Dom) ---
 
+    parent.QuerySelector<IHtmlFormElement>("css");     //typed queries
+    parent.QuerySelectorAll<IHtmlAnchorElement>("css");
     parent.PrependNodes(node1, node2);
     parent.AppendNodes(node1, node2);
     child.InsertBefore(node1, node2);
